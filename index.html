@@ -137,6 +137,23 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
 .saree-video-wrap{margin:16px 0 6px;background:#160d15;border:1px solid #d9ad5555;border-radius:14px;padding:10px}
 .saree-video-wrap video{display:block;width:100%;max-height:560px;object-fit:contain;border-radius:10px;background:#000}
 .saree-video-label{font-size:13px;color:#ffe2a0;font-weight:800;text-align:center;padding:7px 4px 2px}
+
+/* Purple Banarasi saree: horizontal product presentation */
+.saree-horizontal-card{grid-column:1/-1;background:#21151f;border:1px solid #d9ad5560;border-radius:17px;overflow:hidden}
+.saree-horizontal-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px;align-items:center}
+.saree-horizontal-photo{position:relative;cursor:zoom-in;min-width:0}
+.saree-horizontal-photo img{display:block;width:100%;height:340px;object-fit:cover;object-position:center 20%;border-radius:12px;background:#392238}
+.saree-horizontal-info{padding:8px 10px}
+.saree-horizontal-info h3{font-size:22px;line-height:1.25;margin:10px 0}
+.saree-horizontal-info .price{font-size:27px;margin:12px 0 6px}
+.saree-horizontal-info .old{font-size:17px}
+.saree-mrp{font-size:12px;color:#c8b9c2;margin:0 0 12px}
+.saree-stock{display:inline-block;color:#ffe4a0;background:#6a263b;border:1px solid #d9ad5570;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800;margin:3px 0 12px}
+.saree-horizontal-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:0 12px 13px}
+.saree-horizontal-thumbs button{border:1px solid #ffffff30;background:#170d16;padding:3px;border-radius:9px;overflow:hidden;cursor:zoom-in}
+.saree-horizontal-thumbs img{display:block;width:100%;height:112px;object-fit:cover;border-radius:6px}
+@media(max-width:650px){.saree-horizontal-main{grid-template-columns:44% 56%;gap:6px;padding:8px}.saree-horizontal-photo img{height:225px}.saree-horizontal-info{padding:4px}.saree-horizontal-info h3{font-size:15px;margin:7px 0}.saree-horizontal-info .price{font-size:21px;margin:8px 0 4px}.saree-horizontal-info .old{font-size:12px}.saree-horizontal-info .btn{font-size:11px;padding:9px 6px}.saree-stock{font-size:10px;padding:5px 7px;margin:2px 0 8px}.saree-horizontal-thumbs{gap:6px;padding:0 8px 9px}.saree-horizontal-thumbs img{height:76px}}
+
 </style>
 </head>
 <body>
@@ -148,8 +165,8 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
 <header><div class="nav"><div class="logo">SHOP<span>EASE</span> ✦</div><nav><a href="#products">Products</a><a href="#offer">Offers</a><a href="#tracking">Track Order</a><a href="#contact">Contact</a></nav></div></header>
 
 <section id="products">
- <div class="eyebrow">Find your signature scent</div><h2>Shop Our Fragrance</h2>
- <p class="intro">A little fragrance can make an ordinary day feel special. Explore Riya Melody and place your order with Cash on Delivery.</p>
+ <div class="eyebrow">Find your signature scent</div><h2>Shop Our Collection</h2>
+ <p class="intro">A little fragrance can make an ordinary day feel special. Explore our collection and place your order with Cash on Delivery.</p>
  <div class="products">
 
    <article class="card saree-featured-card" id="banarasi-saree">
@@ -179,6 +196,33 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
      </div>
    </article>
 
+
+
+  <article class="saree-horizontal-card" id="purple-banarasi-saree">
+    <div class="saree-horizontal-main">
+      <div class="saree-horizontal-photo" role="button" tabindex="0" aria-label="View Purple Banarasi Silk Saree photos"
+        onclick="openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],0,'Purple Banarasi Silk Saree')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],0,'Purple Banarasi Silk Saree')}">
+        <img src="assets/purple-banarasi-saree-front.jpg" alt="Purple Banarasi silk saree with antique gold zari border">
+        <span class="zoom-hint">⌕ View photos</span>
+      </div>
+      <div class="saree-horizontal-info">
+        <span class="tag">✨ NEW · BANARASI SILK</span>
+        <h3>Purple Banarasi Silk Saree</h3>
+        <p class="muted">Elegant purple saree with zari-woven detailing, rich golden border and matching blouse piece.</p>
+        <div class="price">₹699 <span class="old">₹1,000</span> <span class="discount">30% OFF</span></div>
+        <p class="saree-mrp">MRP ₹1,000 · You save ₹301</p>
+        <span class="saree-stock">Limited Stock</span>
+        <button class="btn" style="width:100%" onclick="openOrder('Purple Banarasi Silk Saree',699)">Buy Now · Cash on Delivery</button>
+      </div>
+    </div>
+    <div class="saree-horizontal-thumbs" aria-label="More saree photos">
+      <button type="button" aria-label="View front photo" onclick="openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],0,'Purple Banarasi Silk Saree')"><img src="assets/purple-banarasi-saree-front.jpg" alt="Saree front view"></button>
+      <button type="button" aria-label="View angled photo" onclick="openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],1,'Purple Banarasi Silk Saree')"><img src="assets/purple-banarasi-saree-angle.jpg" alt="Saree angled view"></button>
+      <button type="button" aria-label="View back photo" onclick="openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],2,'Purple Banarasi Silk Saree')"><img src="assets/purple-banarasi-saree-back.jpg" alt="Saree pallu back view"></button>
+      <button type="button" aria-label="View fabric detail" onclick="openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],3,'Purple Banarasi Silk Saree')"><img src="assets/purple-banarasi-saree-detail.jpg" alt="Saree zari border detail"></button>
+    </div>
+  </article>
 
   <article class="card shiva-featured-card">
     <div class="visual" role="button" tabindex="0" aria-label="View all Shiva Ji waterfall murti photos"
