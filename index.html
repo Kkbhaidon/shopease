@@ -154,6 +154,17 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
 .saree-horizontal-thumbs img{display:block;width:100%;height:112px;object-fit:cover;border-radius:6px}
 @media(max-width:650px){.saree-horizontal-main{grid-template-columns:44% 56%;gap:6px;padding:8px}.saree-horizontal-photo img{height:225px}.saree-horizontal-info{padding:4px}.saree-horizontal-info h3{font-size:15px;margin:7px 0}.saree-horizontal-info .price{font-size:21px;margin:8px 0 4px}.saree-horizontal-info .old{font-size:12px}.saree-horizontal-info .btn{font-size:11px;padding:9px 6px}.saree-stock{font-size:10px;padding:5px 7px;margin:2px 0 8px}.saree-horizontal-thumbs{gap:6px;padding:0 8px 9px}.saree-horizontal-thumbs img{height:76px}}
 
+
+/* Third saree card */
+.pink-saree-card{grid-column:1/-1;background:#21151f;border:1px solid #d9ad5560;border-radius:17px;overflow:hidden}
+.pink-saree-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px;align-items:center}
+.pink-saree-video video{display:block;width:100%;height:340px;object-fit:contain;background:#100b10;border-radius:12px}
+.pink-saree-info{padding:8px 10px}.pink-saree-info h3{font-size:22px;line-height:1.25;margin:10px 0}.pink-saree-info .price{font-size:27px;margin:12px 0 6px}
+.pink-saree-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:0 12px 13px}
+.pink-saree-thumbs button{border:1px solid #ffffff30;background:#170d16;padding:3px;border-radius:9px;overflow:hidden;cursor:zoom-in}
+.pink-saree-thumbs img{display:block;width:100%;height:112px;object-fit:cover;border-radius:6px}
+@media(max-width:650px){.pink-saree-main{grid-template-columns:44% 56%;gap:6px;padding:8px}.pink-saree-video video{height:225px}.pink-saree-info{padding:4px}.pink-saree-info h3{font-size:15px;margin:7px 0}.pink-saree-info .price{font-size:21px;margin:8px 0 4px}.pink-saree-info .old{font-size:12px}.pink-saree-thumbs{gap:6px;padding:0 8px 9px}.pink-saree-thumbs img{height:76px}}
+
 </style>
 </head>
 <body>
@@ -221,6 +232,34 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
       <button type="button" aria-label="View angled photo" onclick="openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],1,'Purple Banarasi Silk Saree')"><img src="assets/purple-banarasi-saree-angle.jpg" alt="Saree angled view"></button>
       <button type="button" aria-label="View back photo" onclick="openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],2,'Purple Banarasi Silk Saree')"><img src="assets/purple-banarasi-saree-back.jpg" alt="Saree pallu back view"></button>
       <button type="button" aria-label="View fabric detail" onclick="openProductGallery(['assets/purple-banarasi-saree-front.jpg','assets/purple-banarasi-saree-angle.jpg','assets/purple-banarasi-saree-back.jpg','assets/purple-banarasi-saree-detail.jpg'],3,'Purple Banarasi Silk Saree')"><img src="assets/purple-banarasi-saree-detail.jpg" alt="Saree zari border detail"></button>
+    </div>
+  </article>
+
+
+  <article class="pink-saree-card" id="pink-banarasi-saree">
+    <div class="pink-saree-main">
+      <div class="pink-saree-video">
+        <video controls playsinline preload="metadata" poster="assets/pink-banarasi-video-poster.jpg">
+          <source src="assets/pink-banarasi-360-view.mp4" type="video/mp4">
+          आपका ब्राउज़र वीडियो चलाने में सक्षम नहीं है।
+        </video>
+        <div class="saree-video-label">▶ 4 एंगल का 360° स्टाइल वीडियो देखें</div>
+      </div>
+      <div class="pink-saree-info">
+        <span class="tag">✨ NEW · PINK BANARASI SILK</span>
+        <h3>Pink & Gold Banarasi Silk Saree</h3>
+        <p class="muted">शादी और खास मौकों के लिए आकर्षक पिंक रंग की गोल्डन ज़री वर्क बनारसी साड़ी।</p>
+        <div class="price">₹699 <span class="old">₹1,000</span> <span class="discount">30% OFF</span></div>
+        <p class="saree-mrp">MRP ₹1,000 · You save ₹301</p>
+        <span class="saree-stock">Limited Stock</span>
+        <button class="btn" style="width:100%" onclick="openOrder('Pink Banarasi Silk Saree',699)">Buy Now · Cash on Delivery</button>
+      </div>
+    </div>
+    <div class="pink-saree-thumbs" aria-label="Pink Banarasi saree photos">
+      <button type="button" aria-label="Front view" onclick="openProductGallery(['assets/pink-banarasi-front.jpg','assets/pink-banarasi-front-detail.jpg','assets/pink-banarasi-back.jpg','assets/pink-banarasi-side.jpg'],0,'Pink Banarasi Silk Saree')"><img src="assets/pink-banarasi-front.jpg" alt="Pink Banarasi saree front view"></button>
+      <button type="button" aria-label="Front detail view" onclick="openProductGallery(['assets/pink-banarasi-front.jpg','assets/pink-banarasi-front-detail.jpg','assets/pink-banarasi-back.jpg','assets/pink-banarasi-side.jpg'],1,'Pink Banarasi Silk Saree')"><img src="assets/pink-banarasi-front-detail.jpg" alt="Pink Banarasi saree drape view"></button>
+      <button type="button" aria-label="Back view" onclick="openProductGallery(['assets/pink-banarasi-front.jpg','assets/pink-banarasi-front-detail.jpg','assets/pink-banarasi-back.jpg','assets/pink-banarasi-side.jpg'],2,'Pink Banarasi Silk Saree')"><img src="assets/pink-banarasi-back.jpg" alt="Pink Banarasi saree back view"></button>
+      <button type="button" aria-label="Side view" onclick="openProductGallery(['assets/pink-banarasi-front.jpg','assets/pink-banarasi-front-detail.jpg','assets/pink-banarasi-back.jpg','assets/pink-banarasi-side.jpg'],3,'Pink Banarasi Silk Saree')"><img src="assets/pink-banarasi-side.jpg" alt="Pink Banarasi saree side view"></button>
     </div>
   </article>
 
