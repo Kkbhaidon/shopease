@@ -106,7 +106,8 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
 /* Featured Banarasi saree landing card */
 .saree-featured-card{grid-column:1/-1;border:1px solid #d9ad55aa;box-shadow:0 14px 38px #0008;background:linear-gradient(145deg,#2a1721,#160d15)}
 .saree-featured-card .visual{height:520px;background:linear-gradient(135deg,#f8eee2,#ead9c6);padding:12px}
-.saree-featured-card .visual img{object-fit:contain;padding:0;width:100%;height:100%}
+.saree-featured-card .visual img{object-fit:contain;padding:0;width:100%;height:100%;transition:opacity .55s ease}.saree-featured-card .visual img.saree-fade{opacity:.18}
+.saree-slide-indicator{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;background:#170d16bb;padding:6px 9px;border-radius:20px;pointer-events:none}.saree-slide-indicator i{display:block;width:7px;height:7px;border-radius:50%;background:#ffffff88}.saree-slide-indicator i.active{background:#ffe2a0;transform:scale(1.25)}
 .saree-featured-card .body{padding:18px}
 .saree-featured-card h3{font-size:23px;line-height:1.3}
 .saree-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0}
@@ -153,8 +154,9 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
      <div class="visual" role="button" tabindex="0" aria-label="Banarasi silk saree ke sabhi photos dekhein"
        onclick="openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],0,'Banarasi Silk Saree Collection')"
        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],0,'Banarasi Silk Saree Collection')}">
-       <img src="assets/banarasi-saree-front-poster.png" alt="Banarasi silk saree collection featured front poster">
-       <span class="zoom-hint">⌕ 4 फोटो देखें · Swipe करें</span>
+       <img id="sareeAutoSlide" src="assets/banarasi-saree-front-poster.png" alt="Banarasi silk saree collection featured front poster">
+       <span class="zoom-hint">⌕ फोटो अपने आप बदलेंगी · टैप करके सभी देखें</span>
+       <span class="saree-slide-indicator" id="sareeSlideDots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i></span>
      </div>
      <div class="saree-video-wrap">
        <video controls playsinline preload="metadata" poster="assets/banarasi-saree-video-poster.jpg">
@@ -169,7 +171,7 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
        <p class="muted">शादी, पार्टी और खास मौकों के लिए खूबसूरत बनारसी साड़ी। फोटो स्वाइप करके उपलब्ध डिज़ाइन देखें।</p>
        <div class="saree-price"><span class="now">₹699</span><span class="was">MRP ₹1,000</span><span class="discount">30% OFF</span></div>
        <span class="saree-stock">🔥 सीमित स्टॉक उपलब्ध</span>
-       <div class="saree-gallery-note">एक ही प्रोडक्ट · 4 असली फोटो · देखने के लिए फोटो पर टैप करें</div>
+       <div class="saree-gallery-note">एक ही प्रोडक्ट · 5 फोटो अपने आप बदलेंगी · टैप करके पूरी गैलरी देखें</div>
        <button class="btn saree-buy" style="width:100%;margin-top:14px" onclick="openOrder('Banarasi Silk Saree Collection',699)">अभी खरीदें · BUY NOW</button>
        <p class="muted" style="text-align:center;margin:9px 0 0">Cash on Delivery उपलब्ध</p>
      </div>
@@ -312,6 +314,21 @@ const SUPABASE_URL="https://tnkodckrxqgmhxnhiqjt.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_ZGlNpZGEXIc2EOdYKwoFUA_GzQA0euf";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let galleryItems=[],galleryIndex=0,touchStartX=0;
+// Banarasi saree product photos automatically advance every 3.5 seconds.
+(function setupSareeAutoSlider(){
+ const image=document.getElementById('sareeAutoSlide');
+ const dots=document.querySelectorAll('#sareeSlideDots i');
+ if(!image || !dots.length) return;
+ const photos=['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'];
+ let index=0, timer=null;
+ function show(next){index=(next+photos.length)%photos.length;image.classList.add('saree-fade');
+   const preload=new Image();preload.onload=()=>{image.src=photos[index];image.alt='Banarasi silk saree photo '+(index+1)+' of '+photos.length;image.classList.remove('saree-fade');dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));};preload.onerror=()=>image.classList.remove('saree-fade');preload.src=photos[index];}
+ function start(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(!document.getElementById('productGallery')?.classList.contains('open'))show(index+1);},3500);}
+ image.parentElement.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);});
+ image.parentElement.addEventListener('mouseleave',start);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)clearInterval(timer);}else start();});
+ start();
+})();
 function openProductGallery(items,index=0,title='Product photos'){galleryItems=items;galleryIndex=index;document.getElementById('galleryTitle').textContent=title;renderGallery();const gm=document.getElementById('productGallery');gm.style.display='flex';gm.offsetHeight;requestAnimationFrame(()=>gm.classList.add('open'));document.body.style.overflow='hidden';}
 function closeProductGallery(){const gm=document.getElementById('productGallery');gm.classList.remove('open');document.getElementById('galleryImage').classList.remove('zoomed');document.body.style.overflow='';setTimeout(()=>{if(!gm.classList.contains('open'))gm.style.display='none';},340);}
 function renderGallery(direction=0){const img=document.getElementById('galleryImage');img.classList.remove('zoomed','slide-next','slide-prev');if(direction){void img.offsetWidth;img.classList.add(direction>0?'slide-next':'slide-prev');}img.src=galleryItems[galleryIndex];document.getElementById('galleryCount').textContent=(galleryIndex+1)+' / '+galleryItems.length;document.getElementById('galleryPrev').style.display=galleryItems.length>1?'flex':'none';document.getElementById('galleryNext').style.display=galleryItems.length>1?'flex':'none';const thumbs=document.getElementById('galleryThumbs');thumbs.innerHTML='';thumbs.style.display=galleryItems.length>1?'flex':'none';galleryItems.forEach((src,i)=>{const b=document.createElement('button');b.className=i===galleryIndex?'active':'';b.type='button';b.innerHTML='<img src="'+src+'" alt="Product photo '+(i+1)+'">';b.onclick=()=>{const dir=i>galleryIndex?1:(i<galleryIndex?-1:0);galleryIndex=i;renderGallery(dir)};thumbs.appendChild(b);});}
