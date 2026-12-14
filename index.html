@@ -104,11 +104,11 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
 
 
 /* Featured Banarasi saree landing card */
-.saree-featured-card{grid-column:1/-1;border:1px solid #d9ad55aa;box-shadow:0 14px 38px #0008;background:linear-gradient(145deg,#2a1721,#160d15)}
-.saree-featured-card .visual{height:520px;background:linear-gradient(135deg,#f8eee2,#ead9c6);padding:12px}
+.saree-featured-card{grid-column:1/-1;border:1px solid #d9ad55aa;box-shadow:0 14px 38px #0008;background:linear-gradient(145deg,#2a1721,#160d15);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:stretch}
+.saree-featured-card .visual{height:100%;min-height:360px;background:#080608;padding:10px}
 .saree-featured-card .visual img{object-fit:contain;padding:0;width:100%;height:100%;transition:opacity .55s ease}.saree-featured-card .visual img.saree-fade{opacity:.18}
 .saree-slide-indicator{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;background:#170d16bb;padding:6px 9px;border-radius:20px;pointer-events:none}.saree-slide-indicator i{display:block;width:7px;height:7px;border-radius:50%;background:#ffffff88}.saree-slide-indicator i.active{background:#ffe2a0;transform:scale(1.25)}
-.saree-featured-card .body{padding:18px}
+.saree-featured-card .body{padding:22px;display:flex;flex-direction:column;justify-content:center}
 .saree-featured-card h3{font-size:23px;line-height:1.3}
 .saree-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0}
 .saree-price .now{font-size:32px;font-weight:950;color:#ffe2a0}
@@ -117,18 +117,23 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
 .saree-buy{font-size:20px!important;padding:16px 18px!important;letter-spacing:.2px}
 .saree-gallery-note{color:#e9d6df;text-align:center;font-size:13px;padding-top:9px}
 @media(max-width:650px){
- .saree-featured-card .visual{height:410px;padding:8px}
- .saree-featured-card .body{padding:13px}
- .saree-featured-card h3{font-size:19px}
- .saree-price .now{font-size:29px}
- .saree-buy{font-size:18px!important;padding:15px 12px!important}
+ .saree-featured-card{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ .saree-featured-card .visual{height:100%;min-height:280px;padding:5px}
+ .saree-featured-card .body{padding:10px}
+ .saree-featured-card h3{font-size:16px}
+ .saree-price{gap:5px;margin:8px 0}
+ .saree-price .now{font-size:23px}
+ .saree-price .was{font-size:12px}
+ .saree-stock{font-size:10px;padding:5px 7px}
+ .saree-buy{font-size:14px!important;padding:12px 7px!important}
+ .saree-gallery-note{font-size:10px}
+ .saree-video-wrap{margin:0;padding:5px}
+ .saree-video-wrap video{max-height:380px}
+ .saree-video-label{font-size:10px}
 }
 
 
 /* Banarasi saree campaign hero and product video */
-.saree-front-hero{max-width:1120px;margin:18px auto 10px;padding:0 12px}
-.saree-front-hero a{display:block;border-radius:18px;overflow:hidden;border:1px solid #d9ad5577;box-shadow:0 16px 40px #0008;background:#1b1018}
-.saree-front-hero img{display:block;width:100%;height:auto;max-height:760px;object-fit:contain;margin:auto}
 .saree-video-wrap{margin:16px 0 6px;background:#160d15;border:1px solid #d9ad5555;border-radius:14px;padding:10px}
 .saree-video-wrap video{display:block;width:100%;max-height:560px;object-fit:contain;border-radius:10px;background:#000}
 .saree-video-label{font-size:13px;color:#ffe2a0;font-weight:800;text-align:center;padding:7px 4px 2px}
@@ -142,22 +147,12 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
 <div class="offer-marquee" role="status" aria-label="10 percent off your first order. Use coupon code FIRST10"><div class="offer-marquee-track"><span>🎁 10% OFF ON YOUR FIRST ORDER — USE CODE <b>FIRST10</b> ✨</span><span>🎁 10% OFF ON YOUR FIRST ORDER — USE CODE <b>FIRST10</b> ✨</span><span>🎁 10% OFF ON YOUR FIRST ORDER — USE CODE <b>FIRST10</b> ✨</span><span>🎁 10% OFF ON YOUR FIRST ORDER — USE CODE <b>FIRST10</b> ✨</span></div></div>
 <header><div class="nav"><div class="logo">SHOP<span>EASE</span> ✦</div><nav><a href="#products">Products</a><a href="#offer">Offers</a><a href="#tracking">Track Order</a><a href="#contact">Contact</a></nav></div></header>
 
-<section class="saree-front-hero" aria-label="Banarasi saree featured offer"><a href="#banarasi-saree"><img src="assets/banarasi-saree-front-poster.png" alt="Banarasi silk saree collection offer, order now for 699 rupees"></a></section>
-
-
 <section id="products">
  <div class="eyebrow">Find your signature scent</div><h2>Shop Our Fragrance</h2>
  <p class="intro">A little fragrance can make an ordinary day feel special. Explore Riya Melody and place your order with Cash on Delivery.</p>
  <div class="products">
 
    <article class="card saree-featured-card" id="banarasi-saree">
-     <div class="visual" role="button" tabindex="0" aria-label="Banarasi silk saree ke sabhi photos dekhein"
-       onclick="openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],0,'Banarasi Silk Saree Collection')"
-       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],0,'Banarasi Silk Saree Collection')}">
-       <img id="sareeAutoSlide" src="assets/banarasi-saree-front-poster.png" alt="Banarasi silk saree collection featured front poster">
-       <span class="zoom-hint">⌕ फोटो अपने आप बदलेंगी · टैप करके सभी देखें</span>
-       <span class="saree-slide-indicator" id="sareeSlideDots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i></span>
-     </div>
      <div class="saree-video-wrap">
        <video controls playsinline preload="metadata" poster="assets/banarasi-saree-video-poster.jpg">
          <source src="assets/banarasi-saree-showcase.mp4" type="video/mp4">
@@ -168,12 +163,19 @@ textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns
      <div class="body">
        <span class="tag">✨ NEW COLLECTION · BANARASI SILK</span>
        <h3>Banarasi Silk Saree Collection</h3>
-       <p class="muted">शादी, पार्टी और खास मौकों के लिए खूबसूरत बनारसी साड़ी। फोटो स्वाइप करके उपलब्ध डिज़ाइन देखें।</p>
+       <p class="muted">शादी, पार्टी और खास मौकों के लिए खूबसूरत बनारसी साड़ी।</p>
        <div class="saree-price"><span class="now">₹699</span><span class="was">MRP ₹1,000</span><span class="discount">30% OFF</span></div>
        <span class="saree-stock">🔥 सीमित स्टॉक उपलब्ध</span>
-       <div class="saree-gallery-note">एक ही प्रोडक्ट · 5 फोटो अपने आप बदलेंगी · टैप करके पूरी गैलरी देखें</div>
+       <div class="saree-gallery-note">एक ही प्रोडक्ट · सभी फोटो देखने के लिए नीचे टैप करें</div>
        <button class="btn saree-buy" style="width:100%;margin-top:14px" onclick="openOrder('Banarasi Silk Saree Collection',699)">अभी खरीदें · BUY NOW</button>
        <p class="muted" style="text-align:center;margin:9px 0 0">Cash on Delivery उपलब्ध</p>
+     </div>
+     <div class="saree-photo-strip" style="grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;padding:10px;background:#160d15">
+       <img src="assets/banarasi-saree-front-poster.png" alt="Saree collection poster" onclick="openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],0,'Banarasi Silk Saree Collection')" style="width:76px;height:100px;object-fit:cover;border-radius:8px;flex:0 0 auto">
+       <img src="assets/banarasi-saree-pink.jpg" alt="Pink Banarasi saree" onclick="openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],1,'Banarasi Silk Saree Collection')" style="width:76px;height:100px;object-fit:cover;border-radius:8px;flex:0 0 auto">
+       <img src="assets/banarasi-saree-red.jpg" alt="Red Banarasi saree" onclick="openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],2,'Banarasi Silk Saree Collection')" style="width:76px;height:100px;object-fit:cover;border-radius:8px;flex:0 0 auto">
+       <img src="assets/banarasi-saree-purple.jpg" alt="Purple Banarasi saree" onclick="openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],3,'Banarasi Silk Saree Collection')" style="width:76px;height:100px;object-fit:cover;border-radius:8px;flex:0 0 auto">
+       <img src="assets/banarasi-saree-blouse-detail.jpg" alt="Blouse detail" onclick="openProductGallery(['assets/banarasi-saree-front-poster.png','assets/banarasi-saree-pink.jpg','assets/banarasi-saree-red.jpg','assets/banarasi-saree-purple.jpg','assets/banarasi-saree-blouse-detail.jpg'],4,'Banarasi Silk Saree Collection')" style="width:76px;height:100px;object-fit:cover;border-radius:8px;flex:0 0 auto">
      </div>
    </article>
 
